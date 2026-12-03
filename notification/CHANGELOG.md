@@ -1,5 +1,15 @@
 # Changelog
 
+## [2.10.5](https://github.com/beaesthetic/beaesthetic-backend/compare/notification-service-v2.10.4...notification-service-v2.10.5) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** bump vulnerable golang.org/x and klauspost/compress ([#231](https://github.com/beaesthetic/beaesthetic-backend/issues/231)) ([251133c](https://github.com/beaesthetic/beaesthetic-backend/commit/251133c87d1643c67133ed97b0b874bda8848e72))
+* **notification:** update module github.com/petretiandrea/outbox-go/pkg/outbox to v1.9.7 ([#237](https://github.com/beaesthetic/beaesthetic-backend/issues/237)) ([cbe315e](https://github.com/beaesthetic/beaesthetic-backend/commit/cbe315e28be439e2197112fc69f4bea4a57a2656))
+* **notification:** update petretiandrea/outbox-forwarder docker tag to v1.9.7 ([#238](https://github.com/beaesthetic/beaesthetic-backend/issues/238)) ([6b7d9a1](https://github.com/beaesthetic/beaesthetic-backend/commit/6b7d9a1f4ddf445fe4b3fa92bef0a4cba4b39576))
+* **security:** set pod level securityContext ([#233](https://github.com/beaesthetic/beaesthetic-backend/issues/233)) ([83056b2](https://github.com/beaesthetic/beaesthetic-backend/commit/83056b2d0415f89bcf8071a77227f9fe97fa9d2b))
+
 ## [2.10.4](https://github.com/beaesthetic/beaesthetic-backend/compare/notification-service-v2.10.3...notification-service-v2.10.4) (2026-12-03)
 
 

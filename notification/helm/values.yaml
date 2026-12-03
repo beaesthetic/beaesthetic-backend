@@ -6,7 +6,7 @@ labels:
 replicaCount: 1
 image:
   repository: petretiandrea/notification-service-v2
-  tag: 2.10.4
+  tag: 2.10.5
   pullPolicy: IfNotPresent
 service:
   create: true

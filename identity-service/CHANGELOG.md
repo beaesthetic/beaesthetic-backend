@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.4.6](https://github.com/beaesthetic/beaesthetic-backend/compare/identity-service-v0.4.5...identity-service-v0.4.6) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** bump vulnerable golang.org/x and klauspost/compress ([#231](https://github.com/beaesthetic/beaesthetic-backend/issues/231)) ([251133c](https://github.com/beaesthetic/beaesthetic-backend/commit/251133c87d1643c67133ed97b0b874bda8848e72))
+* **identity-service:** update module github.com/coreos/go-oidc/v3 to v3.22.0 ([#240](https://github.com/beaesthetic/beaesthetic-backend/issues/240)) ([63238d4](https://github.com/beaesthetic/beaesthetic-backend/commit/63238d4db17801c4efd27692f9e9157ab0f0fbd8))
+* **security:** set pod level securityContext ([#233](https://github.com/beaesthetic/beaesthetic-backend/issues/233)) ([83056b2](https://github.com/beaesthetic/beaesthetic-backend/commit/83056b2d0415f89bcf8071a77227f9fe97fa9d2b))
+
 ## [0.4.5](https://github.com/beaesthetic/beaesthetic-backend/compare/identity-service-v0.4.4...identity-service-v0.4.5) (2026-12-03)
 
 
