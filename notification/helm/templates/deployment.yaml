@@ -21,6 +21,8 @@ spec:
         - name: migrate
           image: "{{ .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
           command:
             {{- toYaml .Values.initContainers.migrate.command | nindent 12 }}
           env:
@@ -43,6 +45,8 @@ spec:
         - name: {{ .Chart.Name }}
           image: "{{ .Values.image.repository }}:{{ required "image.tag is required" .Values.image.tag }}"
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+          securityContext:
+            {{- toYaml .Values.securityContext | nindent 12 }}
           ports:
           {{- range .Values.service.ports }}
             - name: app-port-{{ . }}
@@ -99,6 +103,8 @@ spec:
         - name: {{ $key }}
           image: "{{ $val.image.repository }}:{{ $val.image.tag }}"
           imagePullPolicy: {{ $val.image.pullPolicy }}
+          securityContext:
+            {{- toYaml $.Values.sidecarSecurityContext | nindent 12 }}
           {{- if or $val.configMapRefs $val.secretsRefs }}
           envFrom:
             {{- range $val.configMapRefs }}

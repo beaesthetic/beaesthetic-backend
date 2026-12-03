@@ -16,6 +16,13 @@ spec:
       containers:
         - name: beaesthetic-consent-service
           image: petretiandrea/beaesthetic-consent-service:latest
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - containerPort: 8080
           envFrom:
