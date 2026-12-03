@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.15.9](https://github.com/beaesthetic/beaesthetic-backend/compare/customer-service-v1.15.8...customer-service-v1.15.9) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** bump vulnerable golang.org/x and klauspost/compress ([#231](https://github.com/beaesthetic/beaesthetic-backend/issues/231)) ([251133c](https://github.com/beaesthetic/beaesthetic-backend/commit/251133c87d1643c67133ed97b0b874bda8848e72))
+* **security:** set pod level securityContext ([#233](https://github.com/beaesthetic/beaesthetic-backend/issues/233)) ([83056b2](https://github.com/beaesthetic/beaesthetic-backend/commit/83056b2d0415f89bcf8071a77227f9fe97fa9d2b))
+
 ## [1.15.8](https://github.com/beaesthetic/beaesthetic-backend/compare/customer-service-v1.15.7...customer-service-v1.15.8) (2026-12-03)
 
 

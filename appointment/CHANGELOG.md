@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.19.6](https://github.com/beaesthetic/beaesthetic-backend/compare/appointment-service-v1.19.5...appointment-service-v1.19.6) (2026-12-03)
+
+
+### Bug Fixes
+
+* **appointment:** update module github.com/petretiandrea/outbox-go/pkg/outbox to v1.9.7 ([#235](https://github.com/beaesthetic/beaesthetic-backend/issues/235)) ([80222b6](https://github.com/beaesthetic/beaesthetic-backend/commit/80222b6f8c27d4998c41fc16e561bcf58d946060))
+* **appointment:** update petretiandrea/outbox-forwarder docker tag to v1.9.7 ([#236](https://github.com/beaesthetic/beaesthetic-backend/issues/236)) ([5f24f7a](https://github.com/beaesthetic/beaesthetic-backend/commit/5f24f7ad705e80793ca9f0e3f3a3c25868a65baf))
+* **deps:** bump vulnerable golang.org/x and klauspost/compress ([#231](https://github.com/beaesthetic/beaesthetic-backend/issues/231)) ([251133c](https://github.com/beaesthetic/beaesthetic-backend/commit/251133c87d1643c67133ed97b0b874bda8848e72))
+* **security:** set pod level securityContext ([#233](https://github.com/beaesthetic/beaesthetic-backend/issues/233)) ([83056b2](https://github.com/beaesthetic/beaesthetic-backend/commit/83056b2d0415f89bcf8071a77227f9fe97fa9d2b))
+
 ## [1.19.5](https://github.com/beaesthetic/beaesthetic-backend/compare/appointment-service-v1.19.4...appointment-service-v1.19.5) (2026-12-03)
 
 
