@@ -1,5 +1,16 @@
 # Changelog
 
+## [2.10.4](https://github.com/beaesthetic/beaesthetic-backend/compare/notification-service-v2.10.3...notification-service-v2.10.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* **notification:** update module github.com/petretiandrea/outbox-go/pkg/outbox to v1.9.3 ([#220](https://github.com/beaesthetic/beaesthetic-backend/issues/220)) ([aaafcb7](https://github.com/beaesthetic/beaesthetic-backend/commit/aaafcb76f1a3e35ddfc7c6b23baa2349971a1af0))
+* **notification:** update notification dependencies ([#229](https://github.com/beaesthetic/beaesthetic-backend/issues/229)) ([5b80fe7](https://github.com/beaesthetic/beaesthetic-backend/commit/5b80fe772d999971690e88b2b0c68ccb63bd39a9))
+* **notification:** update petretiandrea/outbox-forwarder docker tag to v1.9.3 ([#221](https://github.com/beaesthetic/beaesthetic-backend/issues/221)) ([051d94d](https://github.com/beaesthetic/beaesthetic-backend/commit/051d94d688f6cf89b543c32c1079576d6a13ca54))
+* **notification:** update petretiandrea/outbox-forwarder docker tag to v1.9.6 ([#230](https://github.com/beaesthetic/beaesthetic-backend/issues/230)) ([c6a7275](https://github.com/beaesthetic/beaesthetic-backend/commit/c6a7275df2aaeee394ea21c698d11bc9ed9e81af))
+* **security:** run containers as non-root with hardened security context ([#232](https://github.com/beaesthetic/beaesthetic-backend/issues/232)) ([230d61c](https://github.com/beaesthetic/beaesthetic-backend/commit/230d61cc5bdb56833fbabecc888d4fefca4cd364))
+
 ## [2.10.3](https://github.com/beaesthetic/beaesthetic-backend/compare/notification-service-v2.10.2...notification-service-v2.10.3) (2026-11-28)
 
 

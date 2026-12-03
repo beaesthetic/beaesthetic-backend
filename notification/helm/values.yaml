@@ -6,7 +6,7 @@ labels:
 replicaCount: 1
 image:
   repository: petretiandrea/notification-service-v2
-  tag: 2.10.3
+  tag: 2.10.4
   pullPolicy: IfNotPresent
 service:
   create: true
@@ -23,7 +23,6 @@ envConfig:
   RABBITMQ__CUSTOMER_NOTIFICATION_QUEUE: customer.notifications
   CUSTOMER_SERVICE__URL: http://customer-service-v2.beaesthetic.svc.cluster.local:8080
   TEMPLATES__PATH: /app/templates
-# Container hardening (fixes KSV-0014 / KSV-0118). 65532 is the distroless "nonroot" user.
 securityContext:
   runAsNonRoot: true
   runAsUser: 65532
@@ -31,19 +30,18 @@ securityContext:
   allowPrivilegeEscalation: false
   readOnlyRootFilesystem: true
   capabilities:
-    drop: ["ALL"]
+    drop:
+      - ALL
   seccompProfile:
     type: RuntimeDefault
-
-# Sidecars use third-party images: no fixed user, same restrictions otherwise.
 sidecarSecurityContext:
   allowPrivilegeEscalation: false
   readOnlyRootFilesystem: true
   capabilities:
-    drop: ["ALL"]
+    drop:
+      - ALL
   seccompProfile:
     type: RuntimeDefault
-
 resources:
   requests:
     memory: 100Mi
