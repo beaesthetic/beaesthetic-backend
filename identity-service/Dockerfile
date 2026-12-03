@@ -18,6 +18,8 @@ COPY --from=build /src/migrations /app/migrations
 COPY --from=build /src/seeds /app/seeds
 COPY --from=build /src/config /app/config
 
+USER 65532:65532
+
 EXPOSE 8080 9090
 ENTRYPOINT ["/app/identity"]
 CMD ["app"]

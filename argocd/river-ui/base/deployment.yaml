@@ -16,11 +16,21 @@ spec:
         app.kubernetes.io/name: river-ui
         app.kubernetes.io/part-of: beaesthetic
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       automountServiceAccountToken: false
       containers:
         - name: river-ui
           image: ghcr.io/riverqueue/riverui:latest
           imagePullPolicy: IfNotPresent
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+            seccompProfile:
+              type: RuntimeDefault
           ports:
             - name: http
               containerPort: 8080

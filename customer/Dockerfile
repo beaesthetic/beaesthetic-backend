@@ -14,6 +14,8 @@ WORKDIR /app
 COPY --from=build /src/customer/build/customer /app/customer
 COPY --from=build /src/customer/migrations /app/migrations
 
+USER 65532:65532
+
 EXPOSE 8080
 ENTRYPOINT ["/app/customer"]
 CMD ["app"]

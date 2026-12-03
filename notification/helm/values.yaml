@@ -6,7 +6,7 @@ labels:
 replicaCount: 1
 image:
   repository: petretiandrea/notification-service-v2
-  tag: 2.10.3
+  tag: 2.10.4
   pullPolicy: IfNotPresent
 service:
   create: true
@@ -23,6 +23,28 @@ envConfig:
   RABBITMQ__CUSTOMER_NOTIFICATION_QUEUE: customer.notifications
   CUSTOMER_SERVICE__URL: http://customer-service-v2.beaesthetic.svc.cluster.local:8080
   TEMPLATES__PATH: /app/templates
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+  seccompProfile:
+    type: RuntimeDefault
+sidecarSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+  seccompProfile:
+    type: RuntimeDefault
 resources:
   requests:
     memory: 100Mi

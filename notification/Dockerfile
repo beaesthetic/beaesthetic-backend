@@ -17,6 +17,8 @@ COPY --from=build /src/build/notification /app/notification
 COPY --from=build /src/migrations /app/migrations
 COPY --from=build /src/templates /app/templates
 
+USER 65532:65532
+
 EXPOSE 8080
 ENTRYPOINT ["/app/notification"]
 CMD ["app"]

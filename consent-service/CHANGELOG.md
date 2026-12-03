@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.4](https://github.com/beaesthetic/beaesthetic-backend/compare/consent-service-v0.5.3...consent-service-v0.5.4) (2026-12-03)
+
+
+### Bug Fixes
+
+* **security:** run containers as non-root with hardened security context ([#232](https://github.com/beaesthetic/beaesthetic-backend/issues/232)) ([230d61c](https://github.com/beaesthetic/beaesthetic-backend/commit/230d61cc5bdb56833fbabecc888d4fefca4cd364))
+
 ## [0.5.3](https://github.com/beaesthetic/beaesthetic-backend/compare/consent-service-v0.5.2...consent-service-v0.5.3) (2026-11-14)
 
 
