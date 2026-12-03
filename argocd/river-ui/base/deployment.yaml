@@ -16,6 +16,9 @@ spec:
         app.kubernetes.io/name: river-ui
         app.kubernetes.io/part-of: beaesthetic
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       automountServiceAccountToken: false
       containers:
         - name: river-ui

@@ -39,6 +39,9 @@ envConfig:
 initContainers:
   migrate:
     enabled: true
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
 securityContext:
   runAsNonRoot: true
   runAsUser: 65532
