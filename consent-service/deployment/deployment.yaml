@@ -13,6 +13,9 @@ spec:
       labels:
         app: beaesthetic-consent-service
     spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: beaesthetic-consent-service
           image: petretiandrea/beaesthetic-consent-service:latest

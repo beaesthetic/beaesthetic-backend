@@ -23,6 +23,9 @@ envConfig:
   RABBITMQ__CUSTOMER_NOTIFICATION_QUEUE: customer.notifications
   CUSTOMER_SERVICE__URL: http://customer-service-v2.beaesthetic.svc.cluster.local:8080
   TEMPLATES__PATH: /app/templates
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
 securityContext:
   runAsNonRoot: true
   runAsUser: 65532
