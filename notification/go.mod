@@ -6,7 +6,7 @@ require (
 	github.com/alexliesenfeld/health v0.8.1
 	github.com/gin-gonic/gin v1.12.0
 	github.com/golang-migrate/migrate/v4 v4.20.1
-	github.com/goodsign/monday v1.0.2
+	github.com/goodsign/monday v1.0.3
 	github.com/google/uuid v1.6.0
 	github.com/jackc/pgx/v5 v5.13.0
 	github.com/knadh/koanf/parsers/dotenv v1.1.3
@@ -16,7 +16,7 @@ require (
 	github.com/oapi-codegen/runtime v1.9.1
 	github.com/petretiandrea/beaesthetic-backend/core-contracts/notification v0.0.0
 	github.com/petretiandrea/beaesthetic-backend/core-contracts/runtime v0.0.0
-	github.com/petretiandrea/outbox-go/pkg/outbox v1.9.3
+	github.com/petretiandrea/outbox-go/pkg/outbox v1.9.6
 	github.com/rabbitmq/amqp091-go v1.17.0
 	github.com/spf13/cobra v1.10.2
 	go.uber.org/zap v1.28.0
