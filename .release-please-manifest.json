@@ -1,10 +1,10 @@
 {
-  "appointment": "1.19.4",
-  "customer": "1.15.7",
+  "appointment": "1.19.5",
+  "customer": "1.15.8",
   "gateway": "1.4.0",
-  "notification": "2.10.3",
-  "identity-service": "0.4.4",
+  "notification": "2.10.4",
+  "identity-service": "0.4.5",
   "scheduler": "1.5.0",
   "insights": "1.2.0",
-  "consent-service": "0.5.3"
+  "consent-service": "0.5.4"
 }

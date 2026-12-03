@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.19.5](https://github.com/beaesthetic/beaesthetic-backend/compare/appointment-service-v1.19.4...appointment-service-v1.19.5) (2026-12-03)
+
+
+### Bug Fixes
+
+* **appointment:** update module github.com/petretiandrea/outbox-go/pkg/outbox to v1.9.3 ([#218](https://github.com/beaesthetic/beaesthetic-backend/issues/218)) ([4f0257d](https://github.com/beaesthetic/beaesthetic-backend/commit/4f0257dd791673c085b9329a14cfc549a1967220))
+* **appointment:** update module github.com/petretiandrea/outbox-go/pkg/outbox to v1.9.6 ([#226](https://github.com/beaesthetic/beaesthetic-backend/issues/226)) ([a5e4fff](https://github.com/beaesthetic/beaesthetic-backend/commit/a5e4fff007f7594593f4f4cedaca95ac501317fd))
+* **appointment:** update petretiandrea/outbox-forwarder docker tag to v1.9.3 ([#219](https://github.com/beaesthetic/beaesthetic-backend/issues/219)) ([2de276c](https://github.com/beaesthetic/beaesthetic-backend/commit/2de276cb55fcd6ef058fbb82da31177440ff218d))
+* **appointment:** update petretiandrea/outbox-forwarder docker tag to v1.9.6 ([#227](https://github.com/beaesthetic/beaesthetic-backend/issues/227)) ([732c715](https://github.com/beaesthetic/beaesthetic-backend/commit/732c715b6fe8d6b07d51c452475319ea3cb0c5c0))
+* **security:** run containers as non-root with hardened security context ([#232](https://github.com/beaesthetic/beaesthetic-backend/issues/232)) ([230d61c](https://github.com/beaesthetic/beaesthetic-backend/commit/230d61cc5bdb56833fbabecc888d4fefca4cd364))
+
 ## [1.19.4](https://github.com/beaesthetic/beaesthetic-backend/compare/appointment-service-v1.19.3...appointment-service-v1.19.4) (2026-11-28)
 
 

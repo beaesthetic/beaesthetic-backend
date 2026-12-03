@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.8](https://github.com/beaesthetic/beaesthetic-backend/compare/customer-service-v1.15.7...customer-service-v1.15.8) (2026-12-03)
+
+
+### Bug Fixes
+
+* **security:** run containers as non-root with hardened security context ([#232](https://github.com/beaesthetic/beaesthetic-backend/issues/232)) ([230d61c](https://github.com/beaesthetic/beaesthetic-backend/commit/230d61cc5bdb56833fbabecc888d4fefca4cd364))
+
 ## [1.15.7](https://github.com/beaesthetic/beaesthetic-backend/compare/customer-service-v1.15.6...customer-service-v1.15.7) (2026-11-28)
 
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.5](https://github.com/beaesthetic/beaesthetic-backend/compare/identity-service-v0.4.4...identity-service-v0.4.5) (2026-12-03)
+
+
+### Bug Fixes
+
+* **security:** run containers as non-root with hardened security context ([#232](https://github.com/beaesthetic/beaesthetic-backend/issues/232)) ([230d61c](https://github.com/beaesthetic/beaesthetic-backend/commit/230d61cc5bdb56833fbabecc888d4fefca4cd364))
+
 ## [0.4.4](https://github.com/beaesthetic/beaesthetic-backend/compare/identity-service-v0.4.3...identity-service-v0.4.4) (2026-11-28)
 
 

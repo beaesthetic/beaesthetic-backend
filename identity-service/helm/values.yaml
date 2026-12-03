@@ -3,7 +3,7 @@ name: identity-service
 replicaCount: 1
 image:
   repository: petretiandrea/identity-service
-  tag: 0.4.4
+  tag: 0.4.5
   pullPolicy: IfNotPresent
 service:
   port: 8080
@@ -27,7 +27,6 @@ initContainers:
     path: /app/seeds/bootstrap.yaml
 secretKeyRef:
   name: identity-secrets
-# Container hardening (fixes KSV-0014 / KSV-0118). 65532 is the distroless "nonroot" user.
 securityContext:
   runAsNonRoot: true
   runAsUser: 65532
@@ -35,10 +34,10 @@ securityContext:
   allowPrivilegeEscalation: false
   readOnlyRootFilesystem: true
   capabilities:
-    drop: ["ALL"]
+    drop:
+      - ALL
   seccompProfile:
     type: RuntimeDefault
-
 resources:
   requests:
     cpu: 80m
