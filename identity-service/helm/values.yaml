@@ -27,6 +27,18 @@ initContainers:
     path: /app/seeds/bootstrap.yaml
 secretKeyRef:
   name: identity-secrets
+# Container hardening (fixes KSV-0014 / KSV-0118). 65532 is the distroless "nonroot" user.
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]
+  seccompProfile:
+    type: RuntimeDefault
+
 resources:
   requests:
     cpu: 80m
