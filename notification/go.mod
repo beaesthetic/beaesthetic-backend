@@ -16,7 +16,7 @@ require (
 	github.com/oapi-codegen/runtime v1.9.1
 	github.com/petretiandrea/beaesthetic-backend/core-contracts/notification v0.0.0
 	github.com/petretiandrea/beaesthetic-backend/core-contracts/runtime v0.0.0
-	github.com/petretiandrea/outbox-go/pkg/outbox v1.9.6
+	github.com/petretiandrea/outbox-go/pkg/outbox v1.9.7
 	github.com/rabbitmq/amqp091-go v1.17.0
 	github.com/spf13/cobra v1.10.2
 	go.uber.org/zap v1.28.0
