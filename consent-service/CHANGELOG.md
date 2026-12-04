@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.6](https://github.com/beaesthetic/beaesthetic-backend/compare/consent-service-v0.5.5...consent-service-v0.5.6) (2026-12-04)
+
+
+### Bug Fixes
+
+* **consent-service:** update alpine docker tag to v3.25 ([#242](https://github.com/beaesthetic/beaesthetic-backend/issues/242)) ([d106891](https://github.com/beaesthetic/beaesthetic-backend/commit/d106891da958393e9ca88474af04edb93160287c))
+
 ## [0.5.5](https://github.com/beaesthetic/beaesthetic-backend/compare/consent-service-v0.5.4...consent-service-v0.5.5) (2026-12-03)
 
 
