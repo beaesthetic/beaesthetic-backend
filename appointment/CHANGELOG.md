@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.19.7](https://github.com/beaesthetic/beaesthetic-backend/compare/appointment-service-v1.19.6...appointment-service-v1.19.7) (2026-12-04)
+
+
+### Bug Fixes
+
+* **appointment:** update appointment dependencies to v1.48.0 ([#241](https://github.com/beaesthetic/beaesthetic-backend/issues/241)) ([d86133e](https://github.com/beaesthetic/beaesthetic-backend/commit/d86133e34cb8862fc084d7255a49af31a0766f22))
+
 ## [1.19.6](https://github.com/beaesthetic/beaesthetic-backend/compare/appointment-service-v1.19.5...appointment-service-v1.19.6) (2026-12-03)
 
 
