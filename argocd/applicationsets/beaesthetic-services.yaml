@@ -31,10 +31,10 @@ spec:
         beaesthetic.io/environment: prod
         beaesthetic.io/service: "{{.service}}"
       annotations:
-        notifications.argoproj.io/subscribe.on-health-degraded.telegram: "-1004385477490" # beaesthetic monitoring channel
-        notifications.argoproj.io/subscribe.on-sync-succeeded.telegram: "-1004385477490"
-        notifications.argoproj.io/subscribe.on-sync-failed.telegram: "-1004385477490"
-        notifications.argoproj.io/subscribe.on-deployed.telegram: "-1004385477490"
+        notifications.argoproj.io/subscribe.on-health-degraded.telegram: "-1003778314533|14"
+        notifications.argoproj.io/subscribe.on-sync-succeeded.telegram: "-1003778314533|14"
+        notifications.argoproj.io/subscribe.on-sync-failed.telegram: "-1003778314533|14"
+        notifications.argoproj.io/subscribe.on-deployed.telegram: "-1003778314533|14"
     spec:
       project: beaesthetic
       source:
