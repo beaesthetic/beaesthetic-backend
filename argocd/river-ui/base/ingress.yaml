@@ -7,10 +7,9 @@ metadata:
     app.kubernetes.io/part-of: beaesthetic
   annotations:
     cert-manager.io/cluster-issuer: selfsigned-issuer
-    nginx.ingress.kubernetes.io/backend-protocol: HTTP
-    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    k8s.apisix.apache.org/http-to-https: "true"
 spec:
-  ingressClassName: nginx
+  ingressClassName: apisix
   rules:
     - host: river-ui.internal.k8s
       http:
