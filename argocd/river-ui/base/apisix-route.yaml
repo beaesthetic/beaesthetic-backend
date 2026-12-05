@@ -1,0 +1,36 @@
+# Served by APISIX as well while the migration off ingress-nginx is in progress
+# (same host and certificate Secret as the Ingress). Plain HTTP backend on 8080.
+apiVersion: apisix.apache.org/v2
+kind: ApisixRoute
+metadata:
+  name: river-ui
+  labels:
+    app.kubernetes.io/name: river-ui
+    app.kubernetes.io/part-of: beaesthetic
+spec:
+  ingressClassName: apisix
+  http:
+    - name: river-ui
+      match:
+        hosts:
+          - river-ui.internal.k8s
+        paths:
+          - /*
+      backends:
+        - serviceName: river-ui
+          servicePort: 8080
+---
+apiVersion: apisix.apache.org/v2
+kind: ApisixTls
+metadata:
+  name: river-ui
+  labels:
+    app.kubernetes.io/name: river-ui
+    app.kubernetes.io/part-of: beaesthetic
+spec:
+  ingressClassName: apisix
+  hosts:
+    - river-ui.internal.k8s
+  secret:
+    name: river-ui-tls
+    namespace: beaesthetic

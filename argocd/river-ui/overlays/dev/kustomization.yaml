@@ -20,3 +20,23 @@ patches:
       - op: replace
         path: /spec/tls/0/secretName
         value: river-ui-dev-tls
+  - target:
+      kind: ApisixRoute
+      name: river-ui
+    patch: |-
+      - op: replace
+        path: /spec/http/0/match/hosts/0
+        value: river-ui-dev.internal.k8s
+  - target:
+      kind: ApisixTls
+      name: river-ui
+    patch: |-
+      - op: replace
+        path: /spec/hosts/0
+        value: river-ui-dev.internal.k8s
+      - op: replace
+        path: /spec/secret/name
+        value: river-ui-dev-tls
+      - op: replace
+        path: /spec/secret/namespace
+        value: beaesthetic-dev
