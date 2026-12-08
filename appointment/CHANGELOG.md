@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.19.8](https://github.com/beaesthetic/beaesthetic-backend/compare/appointment-service-v1.19.7...appointment-service-v1.19.8) (2026-12-08)
+
+
+### Bug Fixes
+
+* **appointment:** update appointment dependencies ([#250](https://github.com/beaesthetic/beaesthetic-backend/issues/250)) ([15b469b](https://github.com/beaesthetic/beaesthetic-backend/commit/15b469be824afafa22c39209d4a2f276477ae2a8))
+* **appointment:** update petretiandrea/outbox-forwarder docker tag to v1.9.14 ([#247](https://github.com/beaesthetic/beaesthetic-backend/issues/247)) ([9c9df25](https://github.com/beaesthetic/beaesthetic-backend/commit/9c9df25c4ada8cbe2636e319895113220fe3c80d))
+
 ## [1.19.7](https://github.com/beaesthetic/beaesthetic-backend/compare/appointment-service-v1.19.6...appointment-service-v1.19.7) (2026-12-04)
 
 
