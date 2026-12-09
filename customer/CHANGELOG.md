@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.10](https://github.com/beaesthetic/beaesthetic-backend/compare/customer-service-v1.15.9...customer-service-v1.15.10) (2026-12-08)
+
+
+### Bug Fixes
+
+* **customer:** update module github.com/oapi-codegen/runtime to v1.10.0 ([#251](https://github.com/beaesthetic/beaesthetic-backend/issues/251)) ([fd735cf](https://github.com/beaesthetic/beaesthetic-backend/commit/fd735cf362d27dfa4add264b672cf12406de877e))
+
 ## [1.15.9](https://github.com/beaesthetic/beaesthetic-backend/compare/customer-service-v1.15.8...customer-service-v1.15.9) (2026-12-03)
 
 

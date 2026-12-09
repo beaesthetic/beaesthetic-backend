@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.10.6](https://github.com/beaesthetic/beaesthetic-backend/compare/notification-service-v2.10.5...notification-service-v2.10.6) (2026-12-08)
+
+
+### Bug Fixes
+
+* **notification:** update notification dependencies ([#252](https://github.com/beaesthetic/beaesthetic-backend/issues/252)) ([55d7cf6](https://github.com/beaesthetic/beaesthetic-backend/commit/55d7cf6ceddd12b44fd75482d27a494d5b2cf13b))
+* **notification:** update petretiandrea/outbox-forwarder docker tag to v1.9.14 ([#249](https://github.com/beaesthetic/beaesthetic-backend/issues/249)) ([93d221d](https://github.com/beaesthetic/beaesthetic-backend/commit/93d221d8aa6b02406c123adf4066885e5b8cf585))
+
 ## [2.10.5](https://github.com/beaesthetic/beaesthetic-backend/compare/notification-service-v2.10.4...notification-service-v2.10.5) (2026-12-03)
 
 
