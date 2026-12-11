@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.7](https://github.com/beaesthetic/beaesthetic-backend/compare/identity-service-v0.4.6...identity-service-v0.4.7) (2026-12-11)
+
+
+### Bug Fixes
+
+* **identity-service:** update golang docker tag to v1.27.5 ([#259](https://github.com/beaesthetic/beaesthetic-backend/issues/259)) ([5ca33c5](https://github.com/beaesthetic/beaesthetic-backend/commit/5ca33c5898c63f3484bb184f904b59c3348803de))
+* **identity-service:** update module google.golang.org/grpc to v1.85.1 ([#260](https://github.com/beaesthetic/beaesthetic-backend/issues/260)) ([d51c7fb](https://github.com/beaesthetic/beaesthetic-backend/commit/d51c7fb340f5944d9e561dcb415890e03f1034e7))
+
 ## [0.4.6](https://github.com/beaesthetic/beaesthetic-backend/compare/identity-service-v0.4.5...identity-service-v0.4.6) (2026-12-03)
 
 

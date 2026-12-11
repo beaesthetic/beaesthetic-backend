@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.19.9](https://github.com/beaesthetic/beaesthetic-backend/compare/appointment-service-v1.19.8...appointment-service-v1.19.9) (2026-12-11)
+
+
+### Bug Fixes
+
+* **appointment:** update golang docker tag to v1.27.5 ([#255](https://github.com/beaesthetic/beaesthetic-backend/issues/255)) ([9e32eed](https://github.com/beaesthetic/beaesthetic-backend/commit/9e32eed37570a3c499124b4ceeca1373f27a547a))
+* **appointment:** update module github.com/petretiandrea/outbox-go/pkg/outbox to v1.10.3 ([#262](https://github.com/beaesthetic/beaesthetic-backend/issues/262)) ([5e4156b](https://github.com/beaesthetic/beaesthetic-backend/commit/5e4156b3f0bbb45af8507d99e0dccac2457d14fd))
+* **appointment:** update petretiandrea/outbox-forwarder docker tag to v1.10.3 ([#263](https://github.com/beaesthetic/beaesthetic-backend/issues/263)) ([b0d921d](https://github.com/beaesthetic/beaesthetic-backend/commit/b0d921ddbfb766572feca7ea550944ff6e6f01f2))
+* **core-contracts-appointment:** update google.golang.org/genproto/googleapis/api digest to ec42e8b ([#254](https://github.com/beaesthetic/beaesthetic-backend/issues/254)) ([cab4c55](https://github.com/beaesthetic/beaesthetic-backend/commit/cab4c550ee450b20af6316ce849b9ee1c4ca9286))
+
 ## [1.19.8](https://github.com/beaesthetic/beaesthetic-backend/compare/appointment-service-v1.19.7...appointment-service-v1.19.8) (2026-12-08)
 
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## [2.10.7](https://github.com/beaesthetic/beaesthetic-backend/compare/notification-service-v2.10.6...notification-service-v2.10.7) (2026-12-11)
+
+
+### Bug Fixes
+
+* **notification:** update golang docker tag to v1.27.5 ([#261](https://github.com/beaesthetic/beaesthetic-backend/issues/261)) ([7816f3e](https://github.com/beaesthetic/beaesthetic-backend/commit/7816f3eff89f7dd2eb48e0ffcb5837a0269b8343))
+* **notification:** update module github.com/petretiandrea/outbox-go/pkg/outbox to v1.10.3 ([#264](https://github.com/beaesthetic/beaesthetic-backend/issues/264)) ([534a62e](https://github.com/beaesthetic/beaesthetic-backend/commit/534a62ecc6902be3c3c07382b115b66f5f08587f))
+* **notification:** update petretiandrea/outbox-forwarder docker tag to v1.10.3 ([#265](https://github.com/beaesthetic/beaesthetic-backend/issues/265)) ([c736a82](https://github.com/beaesthetic/beaesthetic-backend/commit/c736a82d522bd0d0ce1d06ef46230005777e9eb4))
+
 ## [2.10.6](https://github.com/beaesthetic/beaesthetic-backend/compare/notification-service-v2.10.5...notification-service-v2.10.6) (2026-12-08)
 
 
