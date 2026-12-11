@@ -1,19 +1,15 @@
 package main
 
 import (
-	"context"
 	"errors"
 	"fmt"
-	nethttp "net/http"
 	"os"
 	"os/signal"
 	"syscall"
-	"time"
 
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/petretiandrea/beaesthetic-backend/customer/cmd/di"
 	"github.com/spf13/cobra"
-	"go.uber.org/zap"
 )
 
 func Execute() {
@@ -39,38 +35,7 @@ func appCommand(envFile *string) *cobra.Command {
 		if err != nil {
 			return err
 		}
-		defer c.Close()
-		// Telemetry comes first: it is the last thing to stop, so it also
-		// records what the other resources do while closing.
-		if err := c.InitTelemetry(ctx); err != nil {
-			return err
-		}
-
-		httpServer, err := c.GetHttpServer()
-		if err != nil {
-			return err
-		}
-		serverErr := make(chan error, 1)
-		go func() {
-			c.Log.Info("starting http server", zap.String("addr", c.Config.HTTP.Addr))
-			if err := httpServer.ListenAndServe(); err != nil && !errors.Is(err, nethttp.ErrServerClosed) {
-				serverErr <- fmt.Errorf("run http server: %w", err)
-				return
-			}
-			serverErr <- nil
-		}()
-
-		select {
-		case <-ctx.Done():
-			shutdownCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-			defer cancel()
-			if err := httpServer.Shutdown(shutdownCtx); err != nil {
-				return fmt.Errorf("shutdown http server: %w", err)
-			}
-			return <-serverErr
-		case err := <-serverErr:
-			return err
-		}
+		return c.App.Run(ctx, c)
 	}}
 }
 
@@ -80,7 +45,7 @@ func migrateCommand(envFile *string) *cobra.Command {
 		if err != nil {
 			return err
 		}
-		defer c.Close()
+		defer c.App.Close()
 		m := c.GetMigrator()
 		defer m.Close()
 		switch args[0] {
