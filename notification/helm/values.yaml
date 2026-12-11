@@ -87,7 +87,7 @@ sidecar:
   outbox:
     image:
       repository: petretiandrea/outbox-forwarder
-      tag: 1.9.14
+      tag: 1.10.3
       pullPolicy: IfNotPresent
     configMapRefs:
       - notification-service-v2-config
