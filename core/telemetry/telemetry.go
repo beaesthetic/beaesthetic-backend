@@ -45,8 +45,7 @@ func Init(ctx context.Context, appName string) (func(context.Context) error, err
 		return noop, nil
 	}
 
-	resources, err := resource.Merge(resource.Default(),
-		resource.NewWithAttributes("", attribute.String("service.name", serviceName)))
+	resources, err := newResource(serviceName)
 	if err != nil {
 		return nil, err
 	}
@@ -88,6 +87,10 @@ func Init(ctx context.Context, appName string) (func(context.Context) error, err
 	return shutdownAll, nil
 }
 
+// versionEnv carries the release version, set by Helm from the image tag. It is
+// exported as the service.version resource attribute.
+const versionEnv = "ENV_APP_VERSION"
+
 const unknownServiceName = "unknown-service"
 
 var currentServiceName atomic.Value
@@ -100,6 +103,14 @@ func ServiceName() string {
 		return name
 	}
 	return unknownServiceName
+}
+
+func newResource(serviceName string) (*resource.Resource, error) {
+	attrs := []attribute.KeyValue{attribute.String("service.name", serviceName)}
+	if version := strings.TrimSpace(os.Getenv(versionEnv)); version != "" {
+		attrs = append(attrs, attribute.String("service.version", version))
+	}
+	return resource.Merge(resource.Default(), resource.NewWithAttributes("", attrs...))
 }
 
 func exporterEnabled(name string) bool {

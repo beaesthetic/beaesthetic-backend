@@ -32,6 +32,8 @@ spec:
           env:
             - name: ENV_APP_NAME
               value: {{ .Values.env.ENV_APP_NAME | quote }}
+            - name: ENV_APP_VERSION
+              value: {{ .Values.image.tag | quote }}
             - name: ENV_HTTP_ADDR
               value: {{ .Values.env.ENV_HTTP_ADDR | quote }}
             - name: ENV_GRPC_ADDR
