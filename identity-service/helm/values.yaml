@@ -10,6 +10,13 @@ service:
 env:
   ENV_HTTP_ADDR: ':8080'
   ENV_GRPC_ADDR: ':9090'
+# OpenTelemetry settings, passed to the app container as environment variables.
+otelEnv:
+  OTEL_SERVICE_NAME: identity-service
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://opentelemetry-collector.monitoring.svc.cluster.local:4318
+  OTEL_METRICS_EXPORTER: otlp
+  OTEL_RESOURCE_ATTRIBUTES: deployment.environment=production,k8s.cluster.name=beaesthetic-k3s
 oidc:
   providers:
     - name: firebase

@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/golang-migrate/migrate/v4"
+	"github.com/petretiandrea/beaesthetic-backend/core/telemetry"
 	"github.com/petretiandrea/beaesthetic-backend/customer/cmd/di"
 	"github.com/spf13/cobra"
 	"go.uber.org/zap"
@@ -39,6 +40,17 @@ func appCommand(envFile *string) *cobra.Command {
 		if err != nil {
 			return err
 		}
+		shutdownTelemetry, err := telemetry.Init(ctx, "customer-service")
+		if err != nil {
+			return fmt.Errorf("initialize OpenTelemetry: %w", err)
+		}
+		defer func() {
+			flushCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+			defer cancel()
+			if err := shutdownTelemetry(flushCtx); err != nil {
+				c.Log.Error("shutdown OpenTelemetry", zap.Error(err))
+			}
+		}()
 		httpServer, err := c.GetHttpServer()
 		if err != nil {
 			return err

@@ -36,6 +36,10 @@ spec:
               value: {{ .Values.env.ENV_GRPC_ADDR | quote }}
             - name: ENV_OIDC_CONFIG_PATH
               value: /app/config/oidc.yaml
+            {{- range $key, $val := .Values.otelEnv }}
+            - name: {{ $key }}
+              value: {{ $val | quote }}
+            {{- end }}
           volumeMounts:
             - name: identity-config
               mountPath: /app/config

@@ -10,6 +10,7 @@ import (
 
 	"github.com/gin-gonic/gin"
 	"github.com/petretiandrea/beaesthetic-backend/core/auth"
+	"github.com/petretiandrea/beaesthetic-backend/core/telemetry"
 	"github.com/petretiandrea/beaesthetic-backend/customer/internal/application"
 	cacheinfra "github.com/petretiandrea/beaesthetic-backend/customer/internal/infra/cache"
 	customerapi "github.com/petretiandrea/beaesthetic-backend/customer/internal/port/http/server/customer"
@@ -40,6 +41,7 @@ func newRouter(handlers *HttpHandlers, log *zap.Logger, security func(...string)
 		log = zap.NewNop()
 	}
 	r := gin.New()
+	r.Use(telemetry.GinMetrics(telemetry.Options{IgnoredRoutes: []string{"/health"}}))
 	// Generated strict handlers pass gin.Context as context.Context.
 	// Forward verified request claims to application handlers as well.
 	r.ContextWithFallback = true

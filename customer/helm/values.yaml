@@ -25,6 +25,11 @@ envConfig:
   ENV_AUTH_PUBLIC__KEYS: '{"2026-09":"BSfthQF-okD-IcpBpE1E1EE1g-VquX8Aj7ivqS8zWHg"}'
   ENV_REDIS_CUSTOMERS__TTL: "1h"
   ENV_REDIS_CUSTOMERS__SEARCH__TTL: "5m"
+  OTEL_SERVICE_NAME: "customer-service"
+  OTEL_EXPORTER_OTLP_PROTOCOL: "http/protobuf"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://opentelemetry-collector.monitoring.svc.cluster.local:4318"
+  OTEL_METRICS_EXPORTER: "otlp"
+  OTEL_RESOURCE_ATTRIBUTES: "deployment.environment=production,k8s.cluster.name=beaesthetic-k3s"
 
 secretKeyRef:
   - name: ENV_POSTGRES_DSN
