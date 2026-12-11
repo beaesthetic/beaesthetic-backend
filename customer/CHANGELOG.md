@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.16.0](https://github.com/beaesthetic/beaesthetic-backend/compare/customer-service-v1.15.11...customer-service-v1.16.0) (2026-12-11)
+
+
+### Features
+
+* **telemetry:** OpenTelemetry instrumentation for appointment, customer and identity ([#267](https://github.com/beaesthetic/beaesthetic-backend/issues/267)) ([e85fcec](https://github.com/beaesthetic/beaesthetic-backend/commit/e85fcec661b8425556cd087463be2cfeab957a30))
+
+
+### Code Refactoring
+
+* **lifecycle:** the DI container releases its own resources, telemetry stops last ([#269](https://github.com/beaesthetic/beaesthetic-backend/issues/269)) ([c73f071](https://github.com/beaesthetic/beaesthetic-backend/commit/c73f0710faa876db33dbb00d123fccbc9e1c1417))
+
 ## [1.15.11](https://github.com/beaesthetic/beaesthetic-backend/compare/customer-service-v1.15.10...customer-service-v1.15.11) (2026-12-11)
 
 

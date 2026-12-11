@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.0](https://github.com/beaesthetic/beaesthetic-backend/compare/identity-service-v0.4.7...identity-service-v0.5.0) (2026-12-11)
+
+
+### Features
+
+* **telemetry:** OpenTelemetry instrumentation for appointment, customer and identity ([#267](https://github.com/beaesthetic/beaesthetic-backend/issues/267)) ([e85fcec](https://github.com/beaesthetic/beaesthetic-backend/commit/e85fcec661b8425556cd087463be2cfeab957a30))
+
+
+### Code Refactoring
+
+* **lifecycle:** the DI container releases its own resources, telemetry stops last ([#269](https://github.com/beaesthetic/beaesthetic-backend/issues/269)) ([c73f071](https://github.com/beaesthetic/beaesthetic-backend/commit/c73f0710faa876db33dbb00d123fccbc9e1c1417))
+
 ## [0.4.7](https://github.com/beaesthetic/beaesthetic-backend/compare/identity-service-v0.4.6...identity-service-v0.4.7) (2026-12-11)
 
 
