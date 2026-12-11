@@ -12,7 +12,7 @@ require (
 	github.com/petretiandrea/beaesthetic-backend/core-contracts/identity v0.0.0
 	github.com/spf13/cobra v1.10.2
 	go.uber.org/zap v1.28.0
-	google.golang.org/grpc v1.85.0
+	google.golang.org/grpc v1.85.1
 	google.golang.org/protobuf v1.36.12
 	gopkg.in/yaml.v3 v3.0.1
 )
