@@ -40,7 +40,7 @@ func appCommand(envFile *string) *cobra.Command {
 		if err != nil {
 			return err
 		}
-		shutdownTelemetry, err := telemetry.Init(ctx, "customer-service")
+		shutdownTelemetry, err := telemetry.Init(ctx, c.Config.App.Name)
 		if err != nil {
 			return fmt.Errorf("initialize OpenTelemetry: %w", err)
 		}

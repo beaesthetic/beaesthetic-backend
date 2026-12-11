@@ -97,7 +97,7 @@ func run(ctx context.Context) error {
 	}
 	defer c.GetPostgres().Close()
 	defer c.Log.Sync()
-	shutdownTelemetry, err := telemetry.Init(ctx, "identity-service")
+	shutdownTelemetry, err := telemetry.Init(ctx, c.Config.App.Name)
 	if err != nil {
 		return fmt.Errorf("initialize OpenTelemetry: %w", err)
 	}

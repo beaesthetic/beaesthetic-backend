@@ -13,9 +13,9 @@ const healthPath = "/health"
 // server metrics (http.server.request.duration and the request and response
 // body sizes, labelled with the method, the route template and the status
 // code) and, when a tracer provider is configured, one span per request.
-// The health check is skipped.
-func GinMiddleware(service string) gin.HandlerFunc {
-	return otelgin.Middleware(service, otelgin.WithGinFilter(func(c *gin.Context) bool {
+// The service name is the one resolved by Init. The health check is skipped.
+func GinMiddleware() gin.HandlerFunc {
+	return otelgin.Middleware(ServiceName(), otelgin.WithGinFilter(func(c *gin.Context) bool {
 		return c.Request.URL.Path != healthPath
 	}))
 }

@@ -7,6 +7,7 @@ import (
 	"errors"
 	"os"
 	"strings"
+	"sync/atomic"
 
 	"go.opentelemetry.io/otel"
 	"go.opentelemetry.io/otel/attribute"
@@ -26,19 +27,22 @@ import (
 // OTEL_TRACES_EXPORTER=otlp. Traces are opt in because the in-cluster
 // collector only accepts metrics today, so exporting spans would only fail.
 //
-// OTEL_SERVICE_NAME overrides defaultServiceName.
-func Init(ctx context.Context, defaultServiceName string) (func(context.Context) error, error) {
+// The service name is appName, the application name from the service
+// configuration, unless OTEL_SERVICE_NAME is set. Call Init before building
+// the HTTP router so that GinMiddleware picks the same name up.
+func Init(ctx context.Context, appName string) (func(context.Context) error, error) {
+	serviceName := strings.TrimSpace(os.Getenv("OTEL_SERVICE_NAME"))
+	if serviceName == "" {
+		serviceName = strings.TrimSpace(appName)
+	}
+	if serviceName == "" {
+		serviceName = unknownServiceName
+	}
+	setServiceName(serviceName)
+
 	noop := func(context.Context) error { return nil }
 	if strings.TrimSpace(os.Getenv("OTEL_EXPORTER_OTLP_ENDPOINT")) == "" {
 		return noop, nil
-	}
-
-	serviceName := strings.TrimSpace(os.Getenv("OTEL_SERVICE_NAME"))
-	if serviceName == "" {
-		serviceName = strings.TrimSpace(defaultServiceName)
-	}
-	if serviceName == "" {
-		serviceName = "unknown-service"
 	}
 
 	resources, err := resource.Merge(resource.Default(),
@@ -82,6 +86,20 @@ func Init(ctx context.Context, defaultServiceName string) (func(context.Context)
 	}
 
 	return shutdownAll, nil
+}
+
+const unknownServiceName = "unknown-service"
+
+var currentServiceName atomic.Value
+
+func setServiceName(name string) { currentServiceName.Store(name) }
+
+// ServiceName returns the name resolved by Init, or "unknown-service" before it.
+func ServiceName() string {
+	if name, ok := currentServiceName.Load().(string); ok {
+		return name
+	}
+	return unknownServiceName
 }
 
 func exporterEnabled(name string) bool {

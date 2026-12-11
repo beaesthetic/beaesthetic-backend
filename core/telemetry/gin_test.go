@@ -24,7 +24,7 @@ func TestGinMiddlewareRecordsStandardHTTPServerMetrics(t *testing.T) {
 	})
 
 	r := gin.New()
-	r.Use(GinMiddleware("test"))
+	r.Use(GinMiddleware())
 	r.GET("/v1/items/:id", func(c *gin.Context) { c.Status(http.StatusOK) })
 	r.GET("/health", func(c *gin.Context) { c.Status(http.StatusOK) })
 

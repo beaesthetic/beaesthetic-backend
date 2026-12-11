@@ -27,7 +27,7 @@ func New(cfg Config, issuer *token.Issuer, exchange *application.ExchangeService
 	gin.SetMode(gin.ReleaseMode)
 	router := gin.New()
 	router.RedirectTrailingSlash = false
-	router.Use(telemetry.GinMiddleware("identity-service"))
+	router.Use(telemetry.GinMiddleware())
 	router.Use(gin.Recovery())
 	router.GET("/health", health)
 	router.GET("/v1/internal/keys", func(ctx *gin.Context) {
