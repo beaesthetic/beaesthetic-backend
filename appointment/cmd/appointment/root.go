@@ -11,14 +11,8 @@ import (
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/petretiandrea/beaesthetic-backend/appointment/cmd/di"
 	appruntime "github.com/petretiandrea/beaesthetic-backend/core-contracts/runtime"
-	"github.com/petretiandrea/beaesthetic-backend/core/lifecycle"
-	"github.com/petretiandrea/beaesthetic-backend/core/telemetry"
 	"github.com/spf13/cobra"
-	"go.uber.org/zap"
 )
-
-// shutdownTimeout bounds the cleanup done after the service stops.
-const shutdownTimeout = 10 * time.Second
 
 func NewRootCommand() *cobra.Command {
 	var envFile string
@@ -43,20 +37,12 @@ func appCommand(envFile *string) *cobra.Command {
 		if err != nil {
 			return err
 		}
-		// Hooks run in reverse order: telemetry is flushed first, then the
-		// database is closed and the log is synced last.
-		hooks := lifecycle.New(func(name string, err error) {
-			c.Log.Error("shutdown hook failed", zap.String("hook", name), zap.Error(err))
-		})
-		defer hooks.Shutdown(shutdownTimeout)
-		hooks.AddFunc("sync log", func() error { _ = c.Log.Sync(); return nil })
-		hooks.AddFunc("close postgres", func() error { c.GetPostgresDatabase().Close(); return nil })
-
-		shutdownTelemetry, err := telemetry.Init(ctx, c.Config.App.Name)
-		if err != nil {
-			return fmt.Errorf("initialize OpenTelemetry: %w", err)
+		defer c.Close()
+		// Telemetry comes first: it is the last thing to stop, so it also
+		// records what the other resources do while closing.
+		if err := c.InitTelemetry(ctx); err != nil {
+			return err
 		}
-		hooks.Add("flush telemetry", shutdownTelemetry)
 
 		httpServer, err := c.GetHttpServer()
 		if err != nil {
@@ -80,6 +66,7 @@ func migrateCommand(envFile *string) *cobra.Command {
 		if err != nil {
 			return err
 		}
+		defer c.Close()
 		m := c.GetMigrator()
 		defer m.Close()
 		switch args[0] {

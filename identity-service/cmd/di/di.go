@@ -3,6 +3,7 @@ package di
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"sync"
 	"time"
 
@@ -11,6 +12,8 @@ import (
 	_ "github.com/golang-migrate/migrate/v4/source/file"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/jackc/pgx/v5/stdlib"
+	"github.com/petretiandrea/beaesthetic-backend/core/lifecycle"
+	"github.com/petretiandrea/beaesthetic-backend/core/telemetry"
 	"github.com/petretiandrea/beaesthetic-backend/identity-service/internal/application"
 	"github.com/petretiandrea/beaesthetic-backend/identity-service/internal/config"
 	"github.com/petretiandrea/beaesthetic-backend/identity-service/internal/domain/token"
@@ -19,10 +22,14 @@ import (
 	"go.uber.org/zap"
 )
 
+// shutdownTimeout bounds the cleanup done when the service stops.
+const shutdownTimeout = 10 * time.Second
+
 type Container struct {
 	Config config.Config
 	Log    *zap.Logger
 	deps   sync.Map
+	hooks  *lifecycle.Hooks
 }
 
 func New(context.Context) (*Container, error) {
@@ -34,14 +41,41 @@ func New(context.Context) (*Container, error) {
 	if err != nil {
 		return nil, err
 	}
-	return &Container{Config: cfg, Log: log}, nil
+	c := &Container{Config: cfg, Log: log}
+	c.hooks = lifecycle.New(func(name string, err error) {
+		c.Log.Error("shutdown failed", zap.String("resource", name), zap.Error(err))
+	})
+	return c, nil
 }
+
+// InitTelemetry starts OpenTelemetry. Call it right after creating the
+// container, before anything else is built: it is registered first, so it is
+// also the last thing to be stopped and flushes what the other resources
+// recorded while closing.
+func (c *Container) InitTelemetry(ctx context.Context) error {
+	shutdown, err := telemetry.Init(ctx, c.Config.App.Name)
+	if err != nil {
+		return fmt.Errorf("initialize OpenTelemetry: %w", err)
+	}
+	c.hooks.Add("telemetry", shutdown)
+	return nil
+}
+
+// Close releases every resource the container created, in reverse order of
+// creation, and then syncs the log.
+func (c *Container) Close() error {
+	err := c.hooks.Shutdown(shutdownTimeout)
+	_ = c.Log.Sync()
+	return err
+}
+
 func singleton[T any](c *Container, key string, factory func() T) T {
 	if v, ok := c.deps.Load(key); ok {
 		return v.(T)
 	}
 	v := factory()
 	c.deps.Store(key, v)
+	c.hooks.Track(key, v)
 	return v
 }
 func singletonError[T any](c *Container, key string, factory func() (T, error)) T {
@@ -53,6 +87,7 @@ func singletonError[T any](c *Container, key string, factory func() (T, error)) 
 		panic(err)
 	}
 	c.deps.Store(key, v)
+	c.hooks.Track(key, v)
 	return v
 }
 func (c *Container) GetPostgres() *pgxpool.Pool {

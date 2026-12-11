@@ -13,8 +13,6 @@ import (
 
 	"github.com/golang-migrate/migrate/v4"
 	identity "github.com/petretiandrea/beaesthetic-backend/core-contracts/identity"
-	"github.com/petretiandrea/beaesthetic-backend/core/lifecycle"
-	"github.com/petretiandrea/beaesthetic-backend/core/telemetry"
 	"github.com/petretiandrea/beaesthetic-backend/identity-service/cmd/di"
 	"github.com/petretiandrea/beaesthetic-backend/identity-service/internal/infra/seed"
 	grpcport "github.com/petretiandrea/beaesthetic-backend/identity-service/internal/port/grpc/server"
@@ -44,7 +42,7 @@ func root() *cobra.Command {
 		if err != nil {
 			return err
 		}
-		defer c.GetPostgres().Close()
+		defer c.Close()
 		return seed.Apply(cmd.Context(), c.GetPostgres(), path)
 	}})
 	return root
@@ -55,8 +53,7 @@ func bootstrapCommand(cmd *cobra.Command, args []string) error {
 	if err != nil {
 		return err
 	}
-	defer c.GetPostgres().Close()
-	defer c.Log.Sync()
+	defer c.Close()
 	return seed.ApplyBootstrap(cmd.Context(), c.GetPostgres(), args[0])
 }
 
@@ -65,8 +62,7 @@ func migrateCommand(cmd *cobra.Command, args []string) error {
 	if err != nil {
 		return err
 	}
-	defer c.GetPostgres().Close()
-	defer c.Log.Sync()
+	defer c.Close()
 	m := c.GetMigrator()
 	defer m.Close()
 	switch args[0] {
@@ -90,9 +86,6 @@ func migrateCommand(cmd *cobra.Command, args []string) error {
 	return nil
 }
 
-// shutdownTimeout bounds the cleanup done after the service stops.
-const shutdownTimeout = 10 * time.Second
-
 func run(ctx context.Context) error {
 	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -100,20 +93,12 @@ func run(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	// Hooks run in reverse order: telemetry is flushed first, then the
-	// database is closed and the log is synced last.
-	hooks := lifecycle.New(func(name string, err error) {
-		c.Log.Error("shutdown hook failed", zap.String("hook", name), zap.Error(err))
-	})
-	defer hooks.Shutdown(shutdownTimeout)
-	hooks.AddFunc("sync log", func() error { _ = c.Log.Sync(); return nil })
-	hooks.AddFunc("close postgres", func() error { c.GetPostgres().Close(); return nil })
-
-	shutdownTelemetry, err := telemetry.Init(ctx, c.Config.App.Name)
-	if err != nil {
-		return fmt.Errorf("initialize OpenTelemetry: %w", err)
+	defer c.Close()
+	// Telemetry comes first: it is the last thing to stop, so it also records
+	// what the other resources do while closing.
+	if err := c.InitTelemetry(ctx); err != nil {
+		return err
 	}
-	hooks.Add("flush telemetry", shutdownTelemetry)
 	httpServer := &http.Server{Addr: c.Config.HTTP.Addr, Handler: httpport.New(httpport.Config{InternalAPIKey: c.Config.InternalAPIKey}, c.GetIssuer(), c.GetExchange(), c.GetMemberships()), ReadHeaderTimeout: 5 * time.Second}
 	listener, err := net.Listen("tcp", c.Config.GRPC.Addr)
 	if err != nil {

@@ -73,3 +73,52 @@ func TestShutdownRunsEachHookOnce(t *testing.T) {
 		t.Fatalf("calls = %d, want 1", calls)
 	}
 }
+
+type closeWithError struct{ closed *bool }
+
+func (c closeWithError) Close() error { *c.closed = true; return nil }
+
+type closeNoError struct{ closed *bool }
+
+func (c closeNoError) Close() { *c.closed = true }
+
+type shutdownWithContext struct{ stopped *bool }
+
+func (s shutdownWithContext) Shutdown(context.Context) error { *s.stopped = true; return nil }
+
+func TestTrackUsesTheCloseOrShutdownMethodOfAResource(t *testing.T) {
+	var a, b, c bool
+	h := New(nil)
+	for _, resource := range []any{closeWithError{&a}, closeNoError{&b}, shutdownWithContext{&c}} {
+		if !h.Track("resource", resource) {
+			t.Fatalf("%T was not tracked", resource)
+		}
+	}
+	if err := h.Shutdown(time.Second); err != nil {
+		t.Fatal(err)
+	}
+	if !a || !b || !c {
+		t.Fatalf("closed = %v %v %v, want all true", a, b, c)
+	}
+}
+
+func TestTrackIgnoresResourcesWithNothingToClose(t *testing.T) {
+	h := New(nil)
+	if h.Track("plain", struct{}{}) || h.Track("nil", nil) {
+		t.Fatal("a resource without Close or Shutdown must not be tracked")
+	}
+	if err := h.Shutdown(time.Second); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func TestNilHooksIgnoreEverything(t *testing.T) {
+	var h *Hooks
+	h.AddFunc("ignored", func() error { return errors.New("must not run") })
+	if h.Track("ignored", closeNoError{new(bool)}) {
+		t.Fatal("a nil registry must not track")
+	}
+	if err := h.Shutdown(time.Second); err != nil {
+		t.Fatal(err)
+	}
+}
