@@ -13,7 +13,6 @@ import (
 
 	"github.com/golang-migrate/migrate/v4"
 	identity "github.com/petretiandrea/beaesthetic-backend/core-contracts/identity"
-	"github.com/petretiandrea/beaesthetic-backend/core/telemetry"
 	"github.com/petretiandrea/beaesthetic-backend/identity-service/cmd/di"
 	"github.com/petretiandrea/beaesthetic-backend/identity-service/internal/infra/seed"
 	grpcport "github.com/petretiandrea/beaesthetic-backend/identity-service/internal/port/grpc/server"
@@ -43,7 +42,7 @@ func root() *cobra.Command {
 		if err != nil {
 			return err
 		}
-		defer c.GetPostgres().Close()
+		defer c.Close()
 		return seed.Apply(cmd.Context(), c.GetPostgres(), path)
 	}})
 	return root
@@ -54,8 +53,7 @@ func bootstrapCommand(cmd *cobra.Command, args []string) error {
 	if err != nil {
 		return err
 	}
-	defer c.GetPostgres().Close()
-	defer c.Log.Sync()
+	defer c.Close()
 	return seed.ApplyBootstrap(cmd.Context(), c.GetPostgres(), args[0])
 }
 
@@ -64,8 +62,7 @@ func migrateCommand(cmd *cobra.Command, args []string) error {
 	if err != nil {
 		return err
 	}
-	defer c.GetPostgres().Close()
-	defer c.Log.Sync()
+	defer c.Close()
 	m := c.GetMigrator()
 	defer m.Close()
 	switch args[0] {
@@ -88,6 +85,7 @@ func migrateCommand(cmd *cobra.Command, args []string) error {
 	}
 	return nil
 }
+
 func run(ctx context.Context) error {
 	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -95,19 +93,12 @@ func run(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	defer c.GetPostgres().Close()
-	defer c.Log.Sync()
-	shutdownTelemetry, err := telemetry.Init(ctx, c.Config.App.Name)
-	if err != nil {
-		return fmt.Errorf("initialize OpenTelemetry: %w", err)
+	defer c.Close()
+	// Telemetry comes first: it is the last thing to stop, so it also records
+	// what the other resources do while closing.
+	if err := c.InitTelemetry(ctx); err != nil {
+		return err
 	}
-	defer func() {
-		flushCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-		defer cancel()
-		if err := shutdownTelemetry(flushCtx); err != nil {
-			c.Log.Error("shutdown OpenTelemetry", zap.Error(err))
-		}
-	}()
 	httpServer := &http.Server{Addr: c.Config.HTTP.Addr, Handler: httpport.New(httpport.Config{InternalAPIKey: c.Config.InternalAPIKey}, c.GetIssuer(), c.GetExchange(), c.GetMemberships()), ReadHeaderTimeout: 5 * time.Second}
 	listener, err := net.Listen("tcp", c.Config.GRPC.Addr)
 	if err != nil {

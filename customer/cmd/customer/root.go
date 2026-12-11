@@ -11,7 +11,6 @@ import (
 	"time"
 
 	"github.com/golang-migrate/migrate/v4"
-	"github.com/petretiandrea/beaesthetic-backend/core/telemetry"
 	"github.com/petretiandrea/beaesthetic-backend/customer/cmd/di"
 	"github.com/spf13/cobra"
 	"go.uber.org/zap"
@@ -40,22 +39,17 @@ func appCommand(envFile *string) *cobra.Command {
 		if err != nil {
 			return err
 		}
-		shutdownTelemetry, err := telemetry.Init(ctx, c.Config.App.Name)
-		if err != nil {
-			return fmt.Errorf("initialize OpenTelemetry: %w", err)
+		defer c.Close()
+		// Telemetry comes first: it is the last thing to stop, so it also
+		// records what the other resources do while closing.
+		if err := c.InitTelemetry(ctx); err != nil {
+			return err
 		}
-		defer func() {
-			flushCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-			defer cancel()
-			if err := shutdownTelemetry(flushCtx); err != nil {
-				c.Log.Error("shutdown OpenTelemetry", zap.Error(err))
-			}
-		}()
+
 		httpServer, err := c.GetHttpServer()
 		if err != nil {
 			return err
 		}
-		defer func() { c.GetPostgresDatabase().Close(); _ = c.Log.Sync() }()
 		serverErr := make(chan error, 1)
 		go func() {
 			c.Log.Info("starting http server", zap.String("addr", c.Config.HTTP.Addr))
@@ -86,7 +80,7 @@ func migrateCommand(envFile *string) *cobra.Command {
 		if err != nil {
 			return err
 		}
-		defer func() { c.GetPostgresDatabase().Close(); _ = c.Log.Sync() }()
+		defer c.Close()
 		m := c.GetMigrator()
 		defer m.Close()
 		switch args[0] {
