@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.7](https://github.com/beaesthetic/beaesthetic-backend/compare/consent-service-v0.5.6...consent-service-v0.5.7) (2026-12-11)
+
+
+### Bug Fixes
+
+* **consent-service:** update golang docker tag to v1.27.5 ([#257](https://github.com/beaesthetic/beaesthetic-backend/issues/257)) ([4bfe673](https://github.com/beaesthetic/beaesthetic-backend/commit/4bfe673d059c9b68e7abfa4346a5f2057ebc80d5))
+
 ## [0.5.6](https://github.com/beaesthetic/beaesthetic-backend/compare/consent-service-v0.5.5...consent-service-v0.5.6) (2026-12-04)
 
 

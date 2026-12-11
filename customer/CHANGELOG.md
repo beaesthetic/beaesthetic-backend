@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.15.11](https://github.com/beaesthetic/beaesthetic-backend/compare/customer-service-v1.15.10...customer-service-v1.15.11) (2026-12-11)
+
+
+### Bug Fixes
+
+* **customer:** update golang docker tag to v1.27.5 ([#258](https://github.com/beaesthetic/beaesthetic-backend/issues/258)) ([4cf3e21](https://github.com/beaesthetic/beaesthetic-backend/commit/4cf3e21570d9672d466d062d4929a1918e2bab0f))
+
 ## [1.15.10](https://github.com/beaesthetic/beaesthetic-backend/compare/customer-service-v1.15.9...customer-service-v1.15.10) (2026-12-08)
 
 
