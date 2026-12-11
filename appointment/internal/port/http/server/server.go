@@ -33,7 +33,7 @@ func newRouter(handlers *HttpHandlers, log *zap.Logger, security func(...string)
 		log = zap.NewNop()
 	}
 	r := gin.New()
-	r.Use(telemetry.GinMetrics(telemetry.Options{IgnoredRoutes: []string{"/health"}}))
+	r.Use(telemetry.GinMiddleware("appointment-service"))
 	r.Use(gin.Recovery())
 	r.Use(ginErrorLogger(log))
 	if security == nil {
