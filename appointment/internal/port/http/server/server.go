@@ -10,6 +10,7 @@ import (
 	applicationv2 "github.com/petretiandrea/beaesthetic-backend/appointment/internal/application/v2"
 	"github.com/petretiandrea/beaesthetic-backend/appointment/internal/port/health"
 	"github.com/petretiandrea/beaesthetic-backend/core/auth"
+	"github.com/petretiandrea/beaesthetic-backend/core/telemetry"
 	"go.uber.org/zap"
 )
 
@@ -32,6 +33,7 @@ func newRouter(handlers *HttpHandlers, log *zap.Logger, security func(...string)
 		log = zap.NewNop()
 	}
 	r := gin.New()
+	r.Use(telemetry.GinMiddleware())
 	r.Use(gin.Recovery())
 	r.Use(ginErrorLogger(log))
 	if security == nil {

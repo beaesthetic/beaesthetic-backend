@@ -10,6 +10,7 @@ import (
 	"github.com/gin-gonic/gin"
 	identity "github.com/petretiandrea/beaesthetic-backend/core-contracts/identity"
 	"github.com/petretiandrea/beaesthetic-backend/core/auth"
+	"github.com/petretiandrea/beaesthetic-backend/core/telemetry"
 	"github.com/petretiandrea/beaesthetic-backend/identity-service/internal/application"
 	"github.com/petretiandrea/beaesthetic-backend/identity-service/internal/domain/membership"
 	"github.com/petretiandrea/beaesthetic-backend/identity-service/internal/domain/token"
@@ -26,6 +27,7 @@ func New(cfg Config, issuer *token.Issuer, exchange *application.ExchangeService
 	gin.SetMode(gin.ReleaseMode)
 	router := gin.New()
 	router.RedirectTrailingSlash = false
+	router.Use(telemetry.GinMiddleware())
 	router.Use(gin.Recovery())
 	router.GET("/health", health)
 	router.GET("/v1/internal/keys", func(ctx *gin.Context) {

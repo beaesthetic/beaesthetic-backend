@@ -10,12 +10,17 @@ import (
 )
 
 type Config struct {
+	App            AppConfig
 	HTTP           HTTPConfig
 	GRPC           GRPCConfig
 	Token          TokenConfig
 	InternalAPIKey string
 	PostgresDSN    string
 	OIDC           OIDCConfig
+}
+
+type AppConfig struct {
+	Name string
 }
 
 type HTTPConfig struct {
@@ -66,6 +71,7 @@ func Load() (Config, error) {
 		return Config{}, fmt.Errorf("parse OIDC config: %w", err)
 	}
 	cfg := Config{
+		App:  AppConfig{Name: envOrDefault("ENV_APP_NAME", "identity-service")},
 		HTTP: HTTPConfig{Addr: envOrDefault("ENV_HTTP_ADDR", ":8080")},
 		GRPC: GRPCConfig{Addr: envOrDefault("ENV_GRPC_ADDR", ":9090")},
 		Token: TokenConfig{

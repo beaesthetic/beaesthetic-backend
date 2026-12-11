@@ -11,8 +11,8 @@ import (
 
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/petretiandrea/beaesthetic-backend/appointment/cmd/di"
-	"github.com/petretiandrea/beaesthetic-backend/appointment/internal/telemetry"
 	appruntime "github.com/petretiandrea/beaesthetic-backend/core-contracts/runtime"
+	"github.com/petretiandrea/beaesthetic-backend/core/telemetry"
 	"github.com/spf13/cobra"
 	"go.uber.org/zap"
 )

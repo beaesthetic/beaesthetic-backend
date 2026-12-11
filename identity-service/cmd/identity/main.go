@@ -13,6 +13,7 @@ import (
 
 	"github.com/golang-migrate/migrate/v4"
 	identity "github.com/petretiandrea/beaesthetic-backend/core-contracts/identity"
+	"github.com/petretiandrea/beaesthetic-backend/core/telemetry"
 	"github.com/petretiandrea/beaesthetic-backend/identity-service/cmd/di"
 	"github.com/petretiandrea/beaesthetic-backend/identity-service/internal/infra/seed"
 	grpcport "github.com/petretiandrea/beaesthetic-backend/identity-service/internal/port/grpc/server"
@@ -96,6 +97,17 @@ func run(ctx context.Context) error {
 	}
 	defer c.GetPostgres().Close()
 	defer c.Log.Sync()
+	shutdownTelemetry, err := telemetry.Init(ctx, c.Config.App.Name)
+	if err != nil {
+		return fmt.Errorf("initialize OpenTelemetry: %w", err)
+	}
+	defer func() {
+		flushCtx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer cancel()
+		if err := shutdownTelemetry(flushCtx); err != nil {
+			c.Log.Error("shutdown OpenTelemetry", zap.Error(err))
+		}
+	}()
 	httpServer := &http.Server{Addr: c.Config.HTTP.Addr, Handler: httpport.New(httpport.Config{InternalAPIKey: c.Config.InternalAPIKey}, c.GetIssuer(), c.GetExchange(), c.GetMemberships()), ReadHeaderTimeout: 5 * time.Second}
 	listener, err := net.Listen("tcp", c.Config.GRPC.Addr)
 	if err != nil {

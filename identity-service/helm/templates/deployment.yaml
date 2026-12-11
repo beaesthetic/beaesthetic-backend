@@ -30,12 +30,7 @@ spec:
             - secretRef:
                 name: {{ .Values.secretKeyRef.name }}
           env:
-            - name: ENV_HTTP_ADDR
-              value: {{ .Values.env.ENV_HTTP_ADDR | quote }}
-            - name: ENV_GRPC_ADDR
-              value: {{ .Values.env.ENV_GRPC_ADDR | quote }}
-            - name: ENV_OIDC_CONFIG_PATH
-              value: /app/config/oidc.yaml
+            {{- include "identity.env" . | nindent 12 }}
           volumeMounts:
             - name: identity-config
               mountPath: /app/config
@@ -53,12 +48,7 @@ spec:
             - secretRef:
                 name: {{ .Values.secretKeyRef.name }}
           env:
-            - name: ENV_HTTP_ADDR
-              value: {{ .Values.env.ENV_HTTP_ADDR | quote }}
-            - name: ENV_GRPC_ADDR
-              value: {{ .Values.env.ENV_GRPC_ADDR | quote }}
-            - name: ENV_OIDC_CONFIG_PATH
-              value: /app/config/oidc.yaml
+            {{- include "identity.env" . | nindent 12 }}
           volumeMounts:
             - name: identity-config
               mountPath: /app/config
@@ -76,12 +66,7 @@ spec:
             - secretRef:
                 name: {{ .Values.secretKeyRef.name }}
           env:
-            - name: ENV_HTTP_ADDR
-              value: {{ .Values.env.ENV_HTTP_ADDR | quote }}
-            - name: ENV_GRPC_ADDR
-              value: {{ .Values.env.ENV_GRPC_ADDR | quote }}
-            - name: ENV_OIDC_CONFIG_PATH
-              value: /app/config/oidc.yaml
+            {{- include "identity.env" . | nindent 12 }}
           volumeMounts:
             - name: identity-config
               mountPath: /app/config
@@ -101,12 +86,7 @@ spec:
             - secretRef:
                 name: {{ .Values.secretKeyRef.name }}
           env:
-            - name: ENV_HTTP_ADDR
-              value: {{ .Values.env.ENV_HTTP_ADDR | quote }}
-            - name: ENV_GRPC_ADDR
-              value: {{ .Values.env.ENV_GRPC_ADDR | quote }}
-            - name: ENV_OIDC_CONFIG_PATH
-              value: /app/config/oidc.yaml
+            {{- include "identity.env" . | nindent 12 }}
           volumeMounts:
             - name: identity-config
               mountPath: /app/config
