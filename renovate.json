@@ -176,7 +176,7 @@
     },
     {
       "matchManagers": ["helm-values"],
-      "matchFileNames": ["appointment/helm/values.yaml"],
+      "matchFileNames": ["deploy/appointment/values.yaml"],
       "groupName": "appointment deployed images",
       "separateMajorMinor": true,
       "semanticCommitType": "fix",
@@ -184,7 +184,7 @@
     },
     {
       "matchManagers": ["helm-values"],
-      "matchFileNames": ["customer/helm/values.yaml"],
+      "matchFileNames": ["deploy/customer/values.yaml"],
       "groupName": "customer deployed images",
       "separateMajorMinor": true,
       "semanticCommitType": "fix",
@@ -192,7 +192,7 @@
     },
     {
       "matchManagers": ["helm-values"],
-      "matchFileNames": ["identity-service/helm/values.yaml"],
+      "matchFileNames": ["deploy/identity-service/values.yaml"],
       "groupName": "identity-service deployed images",
       "separateMajorMinor": true,
       "semanticCommitType": "fix",
@@ -200,7 +200,7 @@
     },
     {
       "matchManagers": ["helm-values"],
-      "matchFileNames": ["notification/helm/values.yaml"],
+      "matchFileNames": ["deploy/notification/values.yaml"],
       "groupName": "notification deployed images",
       "separateMajorMinor": true,
       "semanticCommitType": "fix",
