@@ -1,0 +1,116 @@
+environment: ''
+namespace: beaesthetic
+name: appointment-service
+labels:
+  app: appointment-api
+replicaCount: 1
+image:
+  repository: petretiandrea/appointment-service-v2
+  tag: 1.20.0
+  pullPolicy: IfNotPresent
+service:
+  create: true
+  type: ClusterIP
+  ports:
+    - 8080
+envConfig:
+  ENV_AUTH_ISSUER: beaesthetic-identity
+  ENV_AUTH_PUBLIC__KEYS: '{"2026-09":"BSfthQF-okD-IcpBpE1E1EE1g-VquX8Aj7ivqS8zWHg"}'
+  OTEL_EXPORTER_OTLP_PROTOCOL: http/protobuf
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://opentelemetry-collector.monitoring.svc.cluster.local:4318
+  OTEL_METRICS_EXPORTER: otlp
+  OTEL_RESOURCE_ATTRIBUTES: deployment.environment=production,k8s.cluster.name=beaesthetic-k3s
+  REDIS_HOST: redis-headless.common.svc.cluster.local:6379
+  ENV_APP_NAME: appointment-service
+  ENV_HTTP_ADDR: ':8080'
+  ENV_REMOTE_CUSTOMER__URL: http://customer-service:8080
+  ENV_REMINDER_TRIGGER__BEFORE: 24h
+  ENV_REMINDER_IMMEDIATE__SEND__THRESHOLD: 2m
+  ENV_REMINDER_NO__SEND__THRESHOLD: 30m
+  ENV_RIVER_SOFT__STOP__TIMEOUT: 8s
+  ENV_RABBITMQ_APPOINTMENT__INTERNAL__JOB__QUEUE: beaesthetic.appointments.internal.job
+  ENV_RABBITMQ_CUSTOMER__NOTIFICATION__OUTCOMES__QUEUE: customer.notifications.outcomes
+  ENV_RABBITMQ_CUSTOMER__NOTIFICATION__QUEUE: customer.notifications
+  SERVICES_CACHE_TTL: 1h
+  SERVICES_SEARCH_CACHE_TTL: 1h
+  MONITOR_REMINDERS_FAILED_FREQUENCY: 2h
+  RECOVERY_ENABLED: 'true'
+initContainers:
+  migrate:
+    enabled: true
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+  seccompProfile:
+    type: RuntimeDefault
+sidecarSecurityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+  seccompProfile:
+    type: RuntimeDefault
+resources:
+  requests:
+    memory: 100Mi
+    cpu: 80m
+  limits:
+    memory: 100Mi
+    cpu: 80m
+secretKeyRef:
+  - name: ENV_POSTGRES_DSN
+    secretRefName: appointment-secrets
+    key: postgres-dsn
+  - name: ENV_RABBITMQ_URL
+    secretRefName: appointment-secrets
+    key: rabbitmq-url
+readinessProbe:
+  httpGet:
+    path: /health
+    port: 8080
+  initialDelaySeconds: 30
+  failureThreshold: 10
+  periodSeconds: 30
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8080
+  initialDelaySeconds: 30
+  failureThreshold: 10
+  periodSeconds: 30
+sidecar:
+  outbox:
+    image:
+      repository: petretiandrea/outbox-forwarder
+      tag: 1.10.3
+      pullPolicy: IfNotPresent
+    configMapRefs:
+      - appointment-service-outbox-config
+    secretKeyRef:
+      - name: POSTGRES_DSN
+        secretRefName: appointment-secrets
+        key: postgres-dsn
+      - name: RABBITMQ_DSN
+        secretRefName: appointment-secrets
+        key: rabbitmq-url
+    volumeMounts:
+      - name: outbox-config
+        mountPath: /etc/outbox/outbox.yaml
+        subPath: outbox.yaml
+        readOnly: true
+volumes:
+  - name: outbox-config
+    configMap:
+      name: appointment-service-outbox-config
+postgres:
+  database: appointments

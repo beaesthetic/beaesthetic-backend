@@ -6,6 +6,8 @@
       "include-component-in-tag": true,
       "component": "appointment-service",
       "extra-files": [
+        {"type": "yaml", "path": "/deploy/appointment/Chart.yaml", "jsonpath": "$.appVersion"},
+        {"type": "yaml", "path": "/deploy/appointment/values.yaml", "jsonpath": "$.image.tag"},
         {
           "type": "yaml",
           "path": "helm/Chart.yaml",
@@ -25,6 +27,7 @@
       "include-component-in-tag": true,
       "component": "customer-service",
       "extra-files": [
+        {"type": "yaml", "path": "/deploy/customer/Chart.yaml", "jsonpath": "$.appVersion"},
         {
           "type": "yaml",
           "path": "helm/Chart.yaml",
@@ -39,6 +42,8 @@
       "include-component-in-tag": true,
       "component": "notification-service",
       "extra-files": [
+        {"type": "yaml", "path": "/deploy/notification/Chart.yaml", "jsonpath": "$.appVersion"},
+        {"type": "yaml", "path": "/deploy/notification/values.yaml", "jsonpath": "$.image.tag"},
         {
           "type": "yaml",
           "path": "helm/Chart.yaml",
@@ -58,6 +63,8 @@
       "include-component-in-tag": true,
       "component": "identity-service",
       "extra-files": [
+        {"type": "yaml", "path": "/deploy/identity-service/Chart.yaml", "jsonpath": "$.appVersion"},
+        {"type": "yaml", "path": "/deploy/identity-service/values.yaml", "jsonpath": "$.image.tag"},
         {"type": "yaml", "path": "helm/Chart.yaml", "jsonpath": "$.appVersion"},
         {"type": "yaml", "path": "helm/values.yaml", "jsonpath": "$.image.tag"}
       ],
