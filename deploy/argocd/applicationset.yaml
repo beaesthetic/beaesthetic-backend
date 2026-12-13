@@ -1,0 +1,50 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: beaesthetic-services
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+  syncPolicy:
+    # Never delete an Application (and its resources) if an element is removed from the generator.
+    applicationsSync: create-update
+  generators:
+    - list:
+        elements:
+          - service: appointment
+          - service: customer
+          - service: notification
+          - service: identity-service
+  template:
+    metadata:
+      name: "{{.service}}"
+      finalizers:
+        - resources-finalizer.argocd.argoproj.io
+      labels:
+        app.kubernetes.io/part-of: beaesthetic
+        beaesthetic.io/service: "{{.service}}"
+      annotations:
+        notifications.argoproj.io/subscribe.on-health-degraded.telegram: "-1003778314533|14"
+        notifications.argoproj.io/subscribe.on-sync-succeeded.telegram: "-1003778314533|14"
+        notifications.argoproj.io/subscribe.on-sync-failed.telegram: "-1003778314533|14"
+        notifications.argoproj.io/subscribe.on-deployed.telegram: "-1003778314533|14"
+    spec:
+      project: beaesthetic
+      source:
+        repoURL: https://github.com/beaesthetic/beaesthetic-backend.git
+        targetRevision: HEAD
+        path: "deploy/{{.service}}"
+        helm:
+          valueFiles:
+            - values.yaml
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: beaesthetic
+      syncPolicy:
+        # Sync on Git changes only: no prune, no selfHeal (same as the old cluster).
+        automated: {}
+        syncOptions:
+          - ServerSideApply=true
+          - CreateNamespace=false
