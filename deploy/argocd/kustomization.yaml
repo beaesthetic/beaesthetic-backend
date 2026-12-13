@@ -1,3 +1,4 @@
 resources:
   - project.yaml
   - applicationset.yaml
+  - river-ui.yaml
