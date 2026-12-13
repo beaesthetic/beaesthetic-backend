@@ -5,6 +5,7 @@ FROM golang:1.27.5-bookworm AS build
 WORKDIR /src
 COPY go.mod go.sum* ./
 COPY --from=core-contracts / /core-contracts
+COPY --from=core / /core
 RUN go mod download
 
 COPY . .

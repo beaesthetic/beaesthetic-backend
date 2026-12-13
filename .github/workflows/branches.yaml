@@ -49,6 +49,7 @@ jobs:
               - '.github/workflows/branches.yaml'
             notification:
               - 'notification/**'
+              - 'core/**'
               - 'core-contracts/**'
               - '.github/workflows/branches.yaml'
             identity:
@@ -86,6 +87,7 @@ jobs:
             dockerfile: ./notification/Dockerfile
             build_contexts: |
               core-contracts=./core-contracts
+              core=./core
           - key: identity
             image: petretiandrea/identity-service
             context: ./identity-service
