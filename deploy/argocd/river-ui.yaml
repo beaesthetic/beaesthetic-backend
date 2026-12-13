@@ -1,0 +1,23 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: river-ui
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+  labels:
+    app.kubernetes.io/part-of: beaesthetic
+spec:
+  project: beaesthetic
+  source:
+    repoURL: https://github.com/beaesthetic/beaesthetic-backend.git
+    targetRevision: HEAD
+    path: deploy/river-ui
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: beaesthetic
+  syncPolicy:
+    # Sync on Git changes only: no prune, no selfHeal (same as the services).
+    automated: {}
+    syncOptions:
+      - ServerSideApply=true
