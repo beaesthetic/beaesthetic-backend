@@ -9,3 +9,6 @@ and this note are removed, and these charts stay (move them back under `<service
 
 `release-please` bumps `appVersion` and `image.tag` in both places, so the two copies do not drift on versions.
 Anything else changed in a service chart must be changed in both until the cutover.
+
+`deploy/argocd` holds the AppProject and the ApplicationSet of the new cluster (one Application per service). The
+infra repo only has to point one Application at this folder. The old cluster keeps using `argocd/`.

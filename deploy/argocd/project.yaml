@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: beaesthetic
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  description: Beaesthetic services on the new cluster
+  sourceRepos:
+    - https://github.com/beaesthetic/beaesthetic-backend.git
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: beaesthetic
+  clusterResourceWhitelist: []
+  namespaceResourceWhitelist:
+    - group: "*"
+      kind: "*"
+  orphanedResources:
+    warn: true
