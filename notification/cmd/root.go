@@ -13,6 +13,7 @@ import (
 	appruntime "github.com/petretiandrea/beaesthetic-backend/core-contracts/runtime"
 	"github.com/petretiandrea/beaesthetic-backend/notification/cmd/di"
 	"github.com/spf13/cobra"
+	"go.uber.org/zap"
 )
 
 func NewRootCommand() *cobra.Command {
@@ -39,7 +40,15 @@ func appCommand(envFile *string) *cobra.Command {
 			if err != nil {
 				return err
 			}
+			if err := c.InitTelemetry(ctx); err != nil {
+				return err
+			}
 			defer func() {
+				flushCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+				defer cancel()
+				if err := c.ShutdownTelemetry(flushCtx); err != nil {
+					c.Log.Warn("telemetry shutdown failed", zap.Error(err))
+				}
 				c.GetPostgresDatabase().Close()
 				_ = c.Log.Sync()
 			}()
