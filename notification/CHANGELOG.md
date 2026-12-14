@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.11.0](https://github.com/beaesthetic/beaesthetic-backend/compare/notification-service-v2.10.7...notification-service-v2.11.0) (2026-12-13)
+
+
+### Features
+
+* **notification:** export OpenTelemetry metrics like the other services ([#274](https://github.com/beaesthetic/beaesthetic-backend/issues/274)) ([85d3023](https://github.com/beaesthetic/beaesthetic-backend/commit/85d3023de414eda723883da6f28ce668a9844055))
+
 ## [2.10.7](https://github.com/beaesthetic/beaesthetic-backend/compare/notification-service-v2.10.6...notification-service-v2.10.7) (2026-12-11)
 
 
